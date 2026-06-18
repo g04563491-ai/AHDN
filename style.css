@@ -1,0 +1,420 @@
+/* =====================================================
+   Reset & Base
+   ===================================================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #000;
+  color: #fff;
+  font-family: 'Quicksand', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* =====================================================
+   Background Canvas
+   ===================================================== */
+#bg-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* =====================================================
+   Fade-in Overlay
+   ===================================================== */
+#fade-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: #000;
+  pointer-events: none;
+  animation: fadeOut 1.4s ease-out 0.2s forwards;
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
+
+/* =====================================================
+   Main Layout
+   ===================================================== */
+main {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* subtle vignette */
+  background: radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.75) 100%);
+}
+
+.content-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  padding: 2rem;
+  user-select: none;
+  /* push up slightly so footer doesn't overlap */
+  margin-bottom: 4rem;
+}
+
+/* =====================================================
+   Header Block
+   ===================================================== */
+.header-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 2.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+}
+
+.available-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.5em;
+  color: #22d3ee; /* cyan-400 */
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.5; }
+}
+
+.title {
+  font-family: 'Quicksand', sans-serif;
+  font-size: clamp(2.4rem, 8vw, 5.5rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-align: center;
+  line-height: 1.05;
+  color: #fff;
+  text-shadow: 0 0 40px rgba(6, 182, 212, 0.25);
+  margin-bottom: 0.75rem;
+}
+
+.title .year {
+  color: #06b6d4; /* cyan-500 */
+  font-weight: 700;
+}
+
+.quality-badge {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.8rem;
+  letter-spacing: 0.25em;
+  color: rgba(255,255,255,0.45);
+  text-transform: uppercase;
+}
+
+/* =====================================================
+   Download Button
+   ===================================================== */
+.download-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem 2.5rem;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 0.5rem;
+  text-decoration: none;
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  min-width: 280px;
+  justify-content: center;
+}
+
+.download-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #06b6d4;
+  transform: translateY(100%);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-origin: bottom;
+}
+
+.download-btn:hover {
+  border-color: rgba(6, 182, 212, 0.5);
+  box-shadow: 0 0 40px rgba(6, 182, 212, 0.3);
+}
+
+.download-btn:hover::before {
+  transform: translateY(0);
+}
+
+.btn-text {
+  position: relative;
+  z-index: 1;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #fff;
+  transition: color 0.3s ease;
+}
+
+.download-btn:hover .btn-text {
+  color: #000;
+}
+
+.btn-icon {
+  position: relative;
+  z-index: 1;
+  width: 1.5rem;
+  height: 1.5rem;
+  color: #22d3ee;
+  transition: color 0.3s ease;
+  flex-shrink: 0;
+}
+
+.download-btn:hover .btn-icon {
+  color: #000;
+}
+
+/* =====================================================
+   Community / YouTube Block
+   ===================================================== */
+.community-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 1.5rem;
+}
+
+.community-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 0.5rem 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0.5rem;
+  background: rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(4px);
+  margin-bottom: 0.75rem;
+}
+
+.community-label p {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #f3f4f6;
+  text-align: center;
+}
+
+.community-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ff0000;
+  transition: color 0.3s ease, transform 0.2s ease;
+}
+
+.community-link:hover {
+  color: #ff4444;
+  transform: scale(1.1);
+}
+
+.yt-icon {
+  width: 44px;
+  height: 44px;
+  fill: currentColor;
+}
+
+/* =====================================================
+   Footer
+   ===================================================== */
+footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  padding: 1.5rem 1.5rem;
+  text-align: center;
+  pointer-events: none;
+}
+
+footer p {
+  font-size: 0.7rem;
+  color: rgba(229, 231, 235, 0.4);
+  line-height: 1.6;
+}
+
+/* =====================================================
+   Responsive
+   ===================================================== */
+@media (max-width: 480px) {
+  .title {
+    font-size: clamp(2rem, 10vw, 3rem);
+  }
+
+  .download-btn {
+    min-width: unset;
+    width: 100%;
+    padding: 1rem 1.5rem;
+  }
+
+  .btn-text {
+    font-size: 0.95rem;
+  }
+}
+
+/* =====================================================
+   Password Gate Styles
+   ===================================================== */
+#password-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000;
+}
+
+.gate-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 2rem;
+  max-width: 400px;
+  width: 90%;
+}
+
+.gate-title {
+  font-family: 'Space Mono', monospace;
+  font-size: 1.5rem;
+  letter-spacing: 0.3em;
+  color: #fff;
+  margin-bottom: 0.5rem;
+  text-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+}
+
+.gate-subtitle {
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.5);
+  margin-bottom: 2rem;
+  text-transform: uppercase;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+}
+
+#password-input {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0.5rem;
+  padding: 1rem;
+  color: #fff;
+  font-family: 'Space Mono', monospace;
+  font-size: 1rem;
+  text-align: center;
+  letter-spacing: 0.2em;
+  transition: all 0.3s ease;
+  outline: none;
+}
+
+#password-input:focus {
+  border-color: #06b6d4;
+  background: rgba(6, 182, 212, 0.05);
+  box-shadow: 0 0 20px rgba(6, 182, 212, 0.1);
+}
+
+#unlock-btn {
+  position: relative;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 0.5rem;
+  padding: 1rem;
+  cursor: pointer;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+#unlock-btn .btn-text {
+  position: relative;
+  z-index: 2;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: #fff;
+  transition: color 0.3s ease;
+}
+
+#unlock-btn .btn-fill {
+  position: absolute;
+  inset: 0;
+  background: #06b6d4;
+  transform: translateY(100%);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+#unlock-btn:hover {
+  border-color: #06b6d4;
+  box-shadow: 0 0 30px rgba(6, 182, 212, 0.2);
+}
+
+#unlock-btn:hover .btn-fill {
+  transform: translateY(0);
+}
+
+#unlock-btn:hover .btn-text {
+  color: #000;
+}
+
+#error-msg {
+  margin-top: 1.5rem;
+  font-size: 0.75rem;
+  color: #ef4444;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Animation for revealing content */
+.fade-in-up {
+  animation: fadeInUp 0.8s ease-out forwards;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

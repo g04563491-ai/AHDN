@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Hard Day's Night (1964) – 1080p BluRay</title>
+  <meta name="description" content="Download A Hard Day's Night (1964) in stunning 1080p BluRay quality." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <!-- CryptoJS for password hashing -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+</head>
+<body>
+  <!-- Particle canvas background -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- Fade-in overlay -->
+  <div id="fade-overlay"></div>
+
+  <!-- Password Gate -->
+  <div id="password-gate">
+    <div class="gate-content">
+      <h2 class="gate-title">RESTRICTED ACCESS</h2>
+      <p class="gate-subtitle">Please enter the password to proceed</p>
+      <div class="input-group">
+        <input type="password" id="password-input" placeholder="PASSWORD" autofocus />
+        <button id="unlock-btn">
+          <span class="btn-text">UNLOCK</span>
+          <div class="btn-fill"></div>
+        </button>
+      </div>
+      <p id="error-msg" class="hidden">Incorrect password. Access denied.</p>
+    </div>
+  </div>
+
+  <!-- Main content (Hidden by default) -->
+  <main id="main-content" class="hidden">
+    <div class="content-wrapper">
+      <div class="header-block">
+        <span class="available-label">AVAILABLE NOW</span>
+        <h1 class="title">
+          A Hard Day's Night
+          <span class="year">1964</span>
+        </h1>
+        <p class="quality-badge">1080p &nbsp;·&nbsp; BluRay</p>
+      </div>
+
+      <a
+        class="download-btn"
+        href="AHardDaysNight.torrent"
+        download="AHardDay'sNight(1964)[1080p][BluRay][YTS.BZ].torrent"
+      >
+        <span class="btn-text">DOWNLOAD TORRENT</span>
+        <svg class="btn-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+        </svg>
+      </a>
+
+      <div class="community-block">
+        <div class="community-label">
+          <p>Watch more Beatles performances on YouTube</p>
+        </div>
+        <a
+          class="community-link"
+          href="https://www.youtube.com/@thebeatlesperformances"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="The Beatles Performances YouTube Channel"
+        >
+          <svg class="yt-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Legal disclaimer -->
+    <footer>
+      <p>By downloading this torrent you are acknowledging that you own and have the legal right to view the archived content.</p>
+      <p>This site does not sell or distribute any copyrighted material through services under our direct or indirect control.</p>
+    </footer>
+  </main>
+
+  <script src="particles.js"></script>
+  <script src="auth.js"></script>
+</body>
+</html>
